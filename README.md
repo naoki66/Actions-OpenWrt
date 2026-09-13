@@ -21,7 +21,6 @@
 | luci-app-wechatpush | [tty228/luci-app-wechatpush](https://github.com/tty228/luci-app-wechatpush) |
 | passwall | [Openwrt-Passwall/openwrt-passwall](https://github.com/Openwrt-Passwall/openwrt-passwall) |
 | rtp2httpd | [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd) |
-| Open-Box | [liandu2024/Open-Box](https://github.com/liandu2024/Open-Box) |
 
 ## 目录结构
 
@@ -34,6 +33,7 @@ Actions-OpenWrt/
 ├── scripts/                    # 自定义 feeds 和系统配置脚本
 │   ├── immortalwrt/
 │   └── lede/
+├── add-luci-app/                # 离线 OpenWrt/LuCI 包归档
 ├── files/                      # 固件内置文件
 └── docs/                       # 补充文档
 ```
@@ -114,31 +114,11 @@ files/immortalwrt/etc/config/google_fu_mode
 
 空目录可以用 `.gitkeep` 保留；源码编译工作流在复制 `files/` 时会排除 `.gitkeep` 和 `.gitignore`，它们不会进入最终固件。
 
-## Open-Box 完整内置
+## Open-Box 已禁用
 
-ImmortalWrt 25.12 和 master X64 源码编译会内置 `luci-app-openbox`。构建时会解析 Open-Box 官方 `install.sh` 中的 `REPO`、`INSTALL_ROOT`、`ASSET`、`ASSET_URL` 和 `SHA_URL` 规则，下载 `open-box-linux-x64.tar.gz`，校验 SHA256 后解包到固件的 `/opt/open-box`。
+Open-Box 当前集成不稳定，ImmortalWrt 25.12 和 master X64 源码编译已关闭 `luci-app-openbox`，对应配置为 `# CONFIG_PACKAGE_luci-app-openbox is not set`。
 
-刷机后 Open-Box 面板会在首次启动时自动启用并拉起，无需再 SSH 下载或手动安装；浏览器打开：
-
-```bash
-http://<路由器IP>:2026
-```
-
-首次打开面板按 Open-Box 官方流程设置管理密码。固件也保留了 SSH 兜底命令：
-
-```bash
-# 已内置时显示版本和面板地址；如 /opt/open-box 被删除，则回退执行官方 install.sh
-openbox-install --mirror
-openbox-install --direct
-```
-
-首启脚本只启用/启动 `openbox-panel`，不会自动启动 `openbox` 内核服务；代理内核仍由用户在面板完成订阅和分流配置后手动启用。
-
-如果构建机直连 GitHub 不稳定，可在构建前设置镜像前缀，下载方式与官方脚本一致：
-
-```bash
-OPENBOX_RELEASE_MIRROR=https://ghfast.top bash scripts/debian-build-from-workflow.sh --target 25.12
-```
+仓库仍保留最近提交引入的 `add-luci-app/` 离线 LuCI 包导入机制，但不再携带 Open-Box 离线归档或专属更新脚本；默认构建不会把 Open-Box 编进固件。
 
 ## 增加软件包
 

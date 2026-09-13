@@ -12,23 +12,9 @@ Supported forms:
 
 Current package:
 
-- `luci-app-openbox.tar.gz`: offline `luci-app-openbox` package generated
-  from the upstream Open-Box release payload.
-- `luci-app-openbox.version`: the Open-Box tag used by the current archive.
-- `luci-app-openbox.tar.gz.sha256`: checksum for the current archive.
+- None by default.
 
-Update Open-Box:
-
-```bash
-bash scripts/immortalwrt/update-openbox-offline-package.sh latest
-```
-
-The default update command vendors only `x64`, which keeps the archive under
-GitHub's normal 100 MB single-file limit. If you need another architecture,
-run with `OPENBOX_ARCHES=arm64` and store that archive separately.
-
-Pin a specific release:
-
-```bash
-bash scripts/immortalwrt/update-openbox-offline-package.sh v0.1.156
-```
+Open-Box is intentionally not shipped from this directory because the current
+integration is unstable. If it becomes stable later, add a compatible offline
+package archive here and enable the matching `CONFIG_PACKAGE_*` entry in the
+target `.config`.
